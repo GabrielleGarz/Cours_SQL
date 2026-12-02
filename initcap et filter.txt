@@ -1,0 +1,45 @@
+*initcap :
+
+Elle prend un texte en paramètre et le transforme de la manière suivante :Elle met la première lettre de chaque mot en majuscule.
+Elle met toutes les autres lettres en minuscule.
+C'est extrêmement utile pour nettoyer des données mal saisies (par exemple, des prénoms, des noms ou des villes enregistrés tout en majuscules ou tout en minuscules)
+
+SELECT INITCAP(prenom) AS prenom_propre, 
+       INITCAP(nom) AS nom_propre
+FROM clients;
+
+
+*Filter
+
+En SQL (notamment dans PostgreSQL), la clause FILTER est une fonctionnalité très puissante utilisée avec les fonctions d'agrégation (comme COUNT, SUM, AVG, etc.).
+
+Elle permet d'appliquer une condition uniquement à un calcul précis, sans avoir à filtrer l'ensemble des lignes de la table ou à utiliser des sous-requêtes complexes.
+
+À quoi ça sert ?
+Imaginons que vous vouliez compter dans un même tableau le nombre total de réservations, mais aussi le nombre de réservations annulées et le nombre de réservations confirmées.
+
+Sans FILTER, il faudrait faire des CASE WHEN ou des jointures. Avec FILTER, c'est direct et très lisible.
+
+Exemple :
+
+SELECT 
+    COUNT(*) AS total_reservations,
+    
+    -- On ne compte que les lignes où le statut est 'Annulée'
+    COUNT(*) FILTER (WHERE statut = 'Annulée') AS reservations_annulees,
+    
+    -- On ne compte que les lignes où le statut n'est PAS 'Annulée'
+    COUNT(*) FILTER (WHERE statut != 'Annulée') AS reservations_valides,
+    
+    -- On peut aussi faire des sommes conditionnelles
+    ROUND(SUM(montant_total) FILTER (WHERE statut != 'Annulée'), 2) AS ca_net
+FROM reservations;
+
+
+Pourquoi c'est pratique ?
+Lisibilité : Le code se lit presque comme du français (« Compte les lignes filtrées par la condition... »).
+
+Performance et simplicité : Cela évite d'écrire des requêtes à rallonge avec des CASE WHEN ... THEN 1 ELSE 0 END pour chaque colonne que l'on souhaite segmenter.
+
+Précision : La condition du FILTER ne s'applique qu'à la fonction d'agrégation qui la précède, les autres colonnes ne sont pas impactées.
+

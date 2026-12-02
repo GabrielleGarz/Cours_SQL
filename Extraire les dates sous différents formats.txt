@@ -1,0 +1,38 @@
+1. Extraire sous forme de NOMBRE (avec EXTRACT)
+Cette méthode renvoie un entier (ex: 10 pour octobre, 15 pour le 15 du mois). Elle est idéale pour faire des triages ou des filtres mathématiques.
+
+Syntax :
+Mois : EXTRACT(MONTH FROM date_colonne)
+
+Jour du mois : EXTRACT(DAY FROM date_colonne)
+
+Jour de la semaine (1 = Lundi, 7 = Dimanche) : EXTRACT(ISODOW FROM date_colonne)
+
+SELECT 
+    date_arrivee,
+    EXTRACT(MONTH FROM date_arrivee) AS numero_mois,
+    EXTRACT(DAY FROM date_arrivee) AS jour_du_mois,
+    EXTRACT(ISODOW FROM date_arrivee) AS jour_semaine_numero
+FROM reservations
+LIMIT 5;
+
+2. Extraire sous forme de TEXTE / LIBELLÉ (avec TO_CHAR)
+Cette méthode renvoie une chaîne de caractères (ex: '10', 'October', 'Monday'). Elle est idéale pour la mise en forme de vos rapports d'analyse.
+
+Syntax :
+Mois en chiffre (01 à 12) : TO_CHAR(date_colonne, 'MM')
+
+Mois en toutes lettres (October) : TO_CHAR(date_colonne, 'Month')
+
+Jour en chiffre (01 à 31) : TO_CHAR(date_colonne, 'DD')
+
+Jour de la semaine en toutes lettres (Monday) : TO_CHAR(date_colonne, 'Day')
+
+SELECT 
+    date_arrivee,
+    TO_CHAR(date_arrivee, 'MM') AS mois_chiffre,
+    TO_CHAR(date_arrivee, 'Month') AS nom_du_mois,
+    TO_CHAR(date_arrivee, 'DD') AS jour_chiffre,
+    TO_CHAR(date_arrivee, 'Day') AS nom_du_jour
+FROM reservations
+LIMIT 5;

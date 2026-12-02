@@ -1,0 +1,32 @@
+COUNT(CASE WHEN UPPER(TRIM(r.statut)) IN ('ANNULÉE', 'ANNULEE') THEN 1 END) :
+
+
+Décomposition pas à pas
+
+TRIM(r.statut)
+
+Supprime les espaces inutiles au début ou à la fin du texte dans la colonne statut (ex. ' Annulée ' devient 'Annulée').
+
+UPPER(...)
+
+Transforme tout le texte en majuscules (ex. 'Annulée' ou 'annulée' deviennent 'ANNULÉE').
+
+IN ('ANNULÉE', 'ANNULEE')
+
+Vérifie si le statut correspond à l'une de ces deux orthographes (avec ou sans accent).
+
+Cela permet de capturer toutes les variantes possibles dans tes données : 'annulée', 'ANNULEE', 'Annulée', 'annulee', etc.
+
+CASE WHEN ... THEN 1 END
+
+C'est la condition SQL :
+
+Si la réservation est annulée, la fonction renvoie la valeur 1.
+
+Sinon (si la réservation est confirmée ou terminée), elle renvoie NULL (rien).
+
+COUNT(...)
+
+En SQL, la fonction COUNT() additionne le nombre de lignes qui contiennent une valeur et ignore complètement les valeurs NULL.
+
+Elle va donc compter tous les 1 générés par la condition, ce qui donne le nombre exact d'annulations.

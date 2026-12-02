@@ -1,0 +1,4 @@
+La règle simple à retenir :
+JOIN (Inner Join) : Quand tu veux analyser l'activité, les transactions ou les événements réels (ex. "combien de réservations par hôtel / par client ?").
+
+LEFT JOIN : Quand tu veux détecter des éléments inactifs, manquants ou orphelins (ex. "quels clients n'ont JAMAIS réservé ?" ou "quelles chambres n'ont JAMAIS été louées ?").
